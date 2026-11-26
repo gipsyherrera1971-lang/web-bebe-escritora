@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bebé Escritora: cuentos, canciones, juegos y lecturas de acceso libre para niños, familias y adultos.">
+  <meta name="theme-color" content="#17233b">
+  <title>Bebé Escritora — Universo Creativo</title>
+  <style>
+    :root{
+      --night:#17233b; --night2:#26334c; --gold:#f5cc78; --cream:#fff8eb;
+      --paper:#f6ead7; --ink:#62472f; --muted:#786b5c; --red:#a84f43;
+      --line:#e7d6bd; --white:#fff; --shadow:0 12px 35px rgba(45,34,23,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooIth}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#342d27;background:#fffdf8;line-height:1.65}
+    img{display:block;max-width:100%;height:auto}
+    a{color:inherit}
+    .wrap{width:min(1080px,calc(100% - 32px));margin-inline:auto}
+    .topbar{background:var(--night);color:#fff;padding:12px 0}
+    .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:750;letter-spacing:.02em;color:var(--gold);text-decoration:none}
+    nav{display:flex;gap:18px;flex-wrap:wrap}
+    nav a{font-size:.9rem;color:#f8ead2;text-decoration:none}
+    nav a:hover{text-decoration:underline}
+    .hero{background:var(--night);color:#fff;padding:22px 0 58px}
+    .hero-image{width:100%;max-height:670px;object-fit:cover;object-position:center 42%;border-radius:18px;box-shadow:0 14px 40px #080e1c66}
+    .hero-copy{max-width:820px;text-align:center;margin:30px auto 0;padding:0 12px}
+    h1{font-family:Georgia,serif;font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.05;color:var(--gold);margin:0 0 12px}
+    .hero-copy h2{font-size:clamp(1.1rem,2.5vw,1.55rem);font-weight:500;margin:0 0 12px}
+    .hero-copy p{max-width:720px;margin:8px auto;color:#f4eadb}
+    .gold-line{color:var(--gold);font-family:Georgia,serif;font-style:italic}
+    .section{padding:62px 0}
+    .section-heading{text-align:center;margin:0 auto 28px;max-width:760px}
+    .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:750;color:var(--red)}
+    h2{font-family:Georgia,serif;font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.15;margin:7px 0 12px;color:var(--ink)}
+    .section-heading p{color:var(--muted);margin:0}
+    .story{background:var(--paper)}
+    .story-inner{max-width:800px;margin:auto;text-align:center}
+    .story-text{font-family:Georgia,serif;font-size:1.12rem;color:#624d39}
+    .story-text p{margin:0 0 14px}
+    .story-quote{font-family:Georgia,serif;font-style:italic;color:#986b36;font-size:1.25rem;margin:22px 0 0}
+    .reading-room{width:min(850px,100%);margin:0 auto 24px;border-radius:18px;box-shadow:var(--shadow)}
+    .station-intro{background:#fff7eb;border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;margin-bottom:28px}
+    .open-label{display:inline-block;background:#e3f1e5;color:#27643b;border:1px solid #c3dfc8;padding:5px 12px;border-radius:99px;font-size:.8rem;font-weight:750}
+    .shelf-art{width:min(370px,85%);max-height:230px;object-fit:contain;margin:10px auto 4px}
+    .book-section{margin:38px 0 0}
+    .book-section h3{font-family:Georgia,serif;font-size:1.65rem;color:var(--ink);margin:0 0 8px}
+    .book-section>p{color:var(--muted);margin:0 0 18px}
+    .books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .book{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 5px 18px rgba(45,34,23,.045)}
+    .cover{width:112px;aspect-ratio:3/4;border-radius:8px;background:linear-gradient(145deg,#f3d9a7,#e7b9a0 55%,#d7c9e8);overflow:hidden;display:grid;place-items:center;color:#684d36;font-family:Georgia,serif;text-align:center;padding:8px}
+    .cover img{width:100%;height:100%;object-fit:cover}
+    .cover .cover-fallback{font-size:.85rem}
+    .book h4{font-family:Georgia,serif;font-size:1.12rem;line-height:1.25;margin:1px 0 5px;color:#493a2d}
+    .book .desc{font-size:.88rem;color:var(--muted);margin:0 0 10px}
+    .downloads{display:flex;gap:7px;flex-wrap:wrap}
+    .download{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:.78rem;font-weight:700;color:#71482f;background:#f8eddd;border:1px solid #ead7bd;border-radius:999px;padding:6px 10px}
+    .download:hover{background:#f1dfc4}
+    .download.todo{opacity:.65;border-style:dashed}
+    .adults{margin-top:54px;padding-top:42px;border-top:1px solid var(--line)}
+    .future{background:linear-gradient(135deg,#202b48,#44334c);color:#fff;text-align:center}
+    .future h2{color:var(--gold)}
+    .future p{max-width:700px;margin:0 auto 18px;color:#f2e9df}
+    .future-art{width:min(680px,100%);max-height:260px;object-fit:cover;border-radius:16px;margin:24px auto}
+    .future-note{display:inline-block;border:1px solid #d7b96d;color:#f8d98c;border-radius:99px;padding:6px 14px;font-size:.82rem}
+    .music-library{background:#f8f1e6}
+    .music-intro{max-width:800px;margin:0 auto 30px;text-align:center;color:var(--muted)}
+    .music-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .music-group{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px rgba(45,34,23,.045)}
+    .music-group h3{font-family:Georgia,serif;font-size:1.35rem;color:var(--ink);margin:0 0 7px}
+    .music-group p{font-size:.9rem;color:var(--muted);margin:0 0 14px}
+    .music-links{display:flex;flex-wrap:wrap;gap:9px}
+    .music-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.86rem;font-weight:700;color:#71482f;background:#f8eddd;border:1px solid #ead7bd;border-radius:999px;padding:9px 13px}
+    .music-link:hover{background:#f1dfc4;text-decoration:underline}
+    .music-group.wide{grid-column:1/-1}
+    .about{background:#fff}
+    .about-box{max-width:800px;margin:auto;text-align:center;color:var(--muted)}
+    footer{background:#121c30;color:#e8dfd1;text-align:center;padding:30px 16px;font-size:.88rem}
+    footer a{color:var(--gold)}
+    .small{font-size:.78rem;color:#c8bdad}
+    @media(max-width:720px){
+      .topbar-inner{align-items:flex-start;flex-direction:column}
+      nav{gap:12px}
+      .hero{padding-top:12px}
+      .hero-image{border-radius:12px;max-height:340px}
+      .section{padding:46px 0}
+      .books{grid-template-columns:1fr}\n      .music-groups{grid-template-columns:1fr}\n      .music-group.wide{grid-column:auto}
+    }
+    @media(max-width:390px){
+      .wrap{width:min(100% - 22px,1080px)}
+      .book{grid-template-columns:88px minmax(0,1fr);gap:11px;padding:11px}
+      .cover{width:88px}
+      .download{font-size:.73rem;padding:6px 8px}
+    }
+.future-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 720px;
+  margin: 30px auto;
+}
+
+.future-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.25);
+}
+
+@media(max-width: 520px) {
+  .future-gallery {
+    grid-template-columns: 1fr;
+    max-width: 240px;
+    gap: 18px;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#inicio">✦ Bebé Escritora</a>
+     
+ <nav aria-label="Navegación principal">
+        <a href="#historia">Nuestra historia</a>
+        <a href="#lectura">Rincón de Lectura</a>
+        <a href="#estacion">Estación Roja</a>
+        <a href="#musica">Biblioteca musical</a>
+        <a href="#futuro">El universo crece</a>
+        <a href="index-en.html" lang="en">🇬🇧 English</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap">
+        <img class="hero-image" src="assets/bannerc.png" alt="Bebé Escritora bajo un arcoíris luminoso en un cielo estrellado" fetchpriority="high">
+        <div class="hero-copy">
+          <h1>Bebé Escritora</h1>
+          <h2>Bienvenidos al Universo Creativo</h2>
+          <p>Un lugar donde los niños, los padres y los sueños caminan juntos.</p>
+          <p class="gold-line">Aquí nace el primer arcoíris del universo de Bebé, formado por el amor de los niños del planeta.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story" id="historia">
+      <div class="wrap story-inner">
+        <div class="section-heading">
+          <span class="eyebrow">El origen</span>
+          <h2>La historia del arcoíris</h2>
+        </div>
+        <div class="story-text">
+          <p>Una noche, los niños del mundo soñaron juntos. Sus risas se unieron y formaron un arcoíris que no se borraba, aunque el cielo estuviese oscuro.</p>
+          <p>Tenía siete estaciones orbitales, y cada una guardaba un mundo de colores, emociones y descubrimientos.</p>
+          <p>Pero una bebé, que aún no dormía, levantó la mirada hacia el cielo lleno de estrellas y descubrió aquel arcoíris brillante, nacido de la alegría de todos los niños del planeta.</p>
+          <p>Sintió la necesidad de expresar lo que veía y lo que su corazón le decía. Decidió escribirlo… y así nació Bebé Escritora.</p>
+          <p>Desde entonces, comparte cuentos, canciones, juegos, miniseries y pequeños descubrimientos para niños y adultos.</p>
+        </div>
+        <p class="story-quote">«Hay arcoíris que solamente se ven con los ojos del corazón».</p>
+      </div>
+    </section>
+
+    <section class="section" id="lectura">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Un lugar para descubrir</span>
+          <h2>Rincón de Lectura</h2>
+          <p>Cada libro es una pequeña puerta hacia un mundo por descubrir.</p>
+          <div class="story-text" style="max-width:780px;margin:18px auto 0">
+            <p><strong>Aquí irán apareciendo mis libros poquito a poco, cada vez que nazca una nueva estación orbital, ordenados por colores y estrellas.</strong></p>
+            <p>Como escribo para todos, dejé dos caminos: uno para los niños, con cuentos y canciones; y otro para los adultos, con textos más largos y profundos.</p>
+            <p>Les deseo un viaje hermoso por cada página, y ojalá las reciban con el mismo amor con que las escribí.</p>
+          </div>
+        </div>
+        <img class="reading-room" src="assets/sala.png" alt="Rincón de lectura ilustrado, con estanterías, libros y un sillón acogedor" loading="lazy">
+      </div>
+    </section>
+
+    <section class="section" id="estacion" style="background:#fffaf2">
+      <div class="wrap">
+        <div class="station-intro">
+          <span class="open-label">✦ Primera estación abierta</span>
+          <h2>Estación Roja Arcoíris</h2>
+	  <p>Donde nació el primer brote de Bebé Escritora: cuentos, canciones y melodías viajeras que acercan a los niños a la imaginación, el aprendizaje y la diversidad cultural del mundo.</p>
+	</div>
+
+       
+<div class="book-section">
+  <img class="shelf-art" src="assets/n.png"
+       alt="Estante de libros infantiles de Bebé Escritora"
+       loading="lazy">
+
+  <h3>Lecturas para niños</h3>
+  <p>Cinco pequeños mundos para leer, imaginar, jugar y descubrir.</p>
+
+  <div class="books">
+
+    <!-- LIBRO 1 -->
+    <article class="book">
+      <div class="cover">
+        <span class="cover-fallback"></span>
+        <img src="assets/1.png"
+             alt="Portada del libro"
+             loading="lazy"
+             onerror="this.remove()">
+      </div>
+      <div>
+        <h4>Cancionero de recetas saludables</h4>
+        <p class="desc">Un cancionero que reúne recetas saludables en forma de música y encuentro.</p>
+        <div class="downloads">
+          <a class="download preview" href="pdf/01n-VP.pdf" target="_blank" rel="noopener">👀 Vista previa</a>
+          <a class="download" href="pdf/01n-Descarga.zip" download>📥 Descargar en español</a>
+          <a class="download" href="pdf/01nIDIOMAS-Descarga.zip" download>🌍 Descargar otros idiomas</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- LIBRO 2 -->
+    <article class="book">
+      <div class="cover">
+        <span class="cover-fallback"></span>
+        <img src="assets/2.png"
+             alt="Portada del libro"
+             loading="lazy"
+             onerror="this.remove()">
+      </div>
+      <div>
+        <h4>Cancionero nacidas del alma</h4>
+        <p class="desc">Canciones nacidas de la emoción, la ternura y la inspiración.</p>
+        <div class="downloads">
+          <a class="download preview" href="pdf/02n-VP.pdf" target="_blank" rel="noopener">👀 Vista previa</a>
+          <a class="download" href="pdf/02n-Descarga.zip" download>📥 Descargar en español</a>
+          <!-- <a class="download" href="" download>🌍 Descargar otros idiomas</a>  -->
+        </div>
+      </div>
+    </article>
+
+    <!-- LIBRO 3 -->
+    <article class="book">
+      <div class="cover">
+        <span class="cover-fallback"></span>
+        <img src="assets/3.png"
+             alt="Portada del libro"
+             loading="lazy"
+             onerror="this.remove()">
+      </div>
+      <div>
+        <h4>Varios ritmos por Bebé Escritora</h4>
+        <p class="desc">Un recorrido musical por ritmos de distintos lugares, presentado por Bebé Escritora.</p>
+        <div class="downloads">
+          <a class="download preview" href="pdf/03n-VP.pdf" target="_blank" rel="noopener">👀 Vista previa</a>
+          <a class="download" href="pdf/03n-Descarga.zip" download>📥 Descargar en español</a>
+           <!-- <a class="download" href="" download>🌍 Descargar otros idiomas</a>   -->
+        </div>
+      </div>
+    </article>
+
+    <!-- LIBRO 4 -->
+    <article class="book">
+      <div class="cover">
+        <span class="cover-fallback"></span>
+        <img src="assets/4.png"
+             alt="Portada del libro"
+             loading="lazy"
+             onerror="this.remove()">
+      </div>
+      <div>
+        <h4>Mi canción viaja por el mundo</h4>
+        <p class="desc">Una canción que emprende un viaje para encontrarse con voces y culturas del mundo.</p>
+        <div class="downloads">
+          <a class="download preview" href="pdf/04n-VP.pdf" target="_blank" rel="noopener">👀 Vista previa</a>
+          <a class="download" href="pdf/04n-Descarga.zip" download>📥 Descargar en español</a>
+          <a class="download" href="pdf/04nIDIOMAS-Descarga.zip" download>🌍 Descargar otros idiomas</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- LIBRO 5 -->
+    <article class="book">
+      <div class="cover">
+        <span class="cover-fallback"></span>
+        <img src="assets/5.png"
+             alt="Portada del libro"
+             loading="lazy"
+             onerror="this.remove()">
+      </div>
+      <div>
+        <h4>Nueve pasitos mágicos</h4>
+        <p class="desc">Una invitación a descubrir pequeños pasos llenos de imaginación.</p>
+        <div class="downloads">
+          <a class="download preview" href="pdf/05n-VP.pdf" target="_blank" rel="noopener">👀 Vista previa</a>
+          <a class="download" href="pdf/05n-Descarga.zip" download>📥 Descargar en español</a>
+          <a class="download" href="pdf/05nIDIOMAS-Descarga.zip" download>🌍 Descargar otros idiomas</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</div>
+
+
+  
+<div class="book-section adults">
+  <img class="shelf-art" src="assets/2arm.png"
+       alt="Estante de libros para padres y adultos de Bebé Escritora"
+       loading="lazy">
+
+  <h3>Lecturas para padres y adultos</h3>
+  <p>Un espacio para acompañar, aprender y compartir la experiencia de crecer junto a los niños.</p>
+
+  <div class="books">
+
+    <!-- LIBRO ADULTOS 1 -->
+    <article class="book">
+      <div class="cover">
+        <span class="cover-fallback"></span>
+        <img src="assets/a1.png" alt="Portada del libro"
+             loading="lazy" onerror="this.remove()">
+      </div>
+      <div>
+        <h4>La versión que enamora: Recetas saludables para bebés</h4>
+        <p class="desc">Una lectura dirigida a quienes acompañan la alimentación y el crecimiento de los bebés.</p>
+        <div class="downloads">
+
+          <a class="download preview" href="pdf/01a-VP.pdf" target="_blank" rel="noopener">👀 Vista previa</a>
+          <a class="download" href="pdf/01a-Descarga.zip" download>📥 Descargar en español</a>
+          <a class="download" href="pdf/01aIDIOMAS-Descarga.zip" download>🌍 Descargar otros idiomas</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- LIBRO ADULTOS 2 -->
+    <article class="book">
+      <div class="cover">
+        <span class="cover-fallback"></span>
+        <img src="assets/a2.png" alt="Portada del libro"
+             loading="lazy" onerror="this.remove()">
+      </div>
+      <div>
+        <h4>Recetas saludables para bebés — versión compacta</h4>
+        <p class="desc">Una presentación compacta de la obra sobre recetas saludables para bebés.</p>
+        <div class="downloads">
+          <a class="download preview" href="pdf/02a-VP.pdf" target="_blank" rel="noopener">👀 Vista previa</a>
+          <a class="download" href="pdf/02a-Descarga.zip" download>📥 Descargar en español</a>
+          <a class="download" href="pdf/02aIDIOMAS-Descarga.zip" download>🌍 Descargar otros idiomas</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- LIBRO ADULTOS 3 -->
+    <article class="book">
+      <div class="cover">
+        <span class="cover-fallback"></span>
+        <img src="assets/a3.png" alt="Portada del libro"
+             loading="lazy" onerror="this.remove()">
+      </div>
+      <div>
+        <h4>Recetas saludables para bebés — Tomo 1</h4>
+        <p class="desc">Primer tomo de la colección dedicada a las recetas saludables para bebés.</p>
+        <div class="downloads">
+
+          <a class="download preview" href="pdf/03a-VP.pdf" target="_blank" rel="noopener">👀 Vista previa</a>
+          <a class="download" href="pdf/03a-Descarga.zip" download>📥 Descargar en español</a>
+           <!-- <a class="download" href="pdf/03aIDIOMAS-Descarga.zip" download>🌍 Descargar otros idiomas</a>   -->
+        </div>
+      </div>
+    </article>
+
+    <!-- LIBRO ADULTOS 4 -->
+    <article class="book">
+      <div class="cover">
+        <span class="cover-fallback"></span>
+        <img src="assets/a4.png" alt="Portada del libro"
+             loading="lazy" onerror="this.remove()">
+      </div>
+      <div>
+        <h4>Recetas saludables para bebés — Tomo 2</h4>
+        <p class="desc">Segundo tomo de la colección dedicada a las recetas saludables para bebés.</p>
+        <div class="downloads">
+
+          <a class="download preview" href="pdf/04a-VP.pdf" target="_blank" rel="noopener">👀 Vista previa</a>
+          <a class="download" href="pdf/04a-Descarga.zip" download>📥 Descargar en español</a>
+           <!-- <a class="download" href="pdf/04aIDIOMAS-Descarga.zip" download>🌍 Descargar otros idiomas</a>     -->
+        </div>
+      </div>
+    </article>
+
+    <!-- LIBRO ADULTOS 5 -->
+    <article class="book">
+      <div class="cover">
+        <span class="cover-fallback"></span>
+        <img src="assets/a5.png" alt="Portada del libro"
+             loading="lazy" onerror="this.remove()">
+      </div>
+      <div>
+        <h4>Guía pedagógica de los ritmos del mundo</h4>
+        <p class="desc">Una guía para acompañar pedagógicamente el acercamiento a los ritmos del mundo.</p>
+        <div class="downloads">
+          <a class="download preview" href="pdf/05a-VP.pdf" target="_blank" rel="noopener">👀 Vista previa</a>
+          <a class="download" href="pdf/05a-Descarga.zip" download>📥 Descargar en español</a>
+          <a class="download" href="pdf/05aIDIOMAS-Descarga.zip" download>🌍 Descargar otros idiomas</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</div>
+
+      </div>
+    </section>
+
+
+    <section class="section music-library" id="musica">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Un universo de sonidos</span>
+          <h2>Biblioteca musical</h2>
+          <p>Canciones para escuchar, descubrir idiomas y viajar por distintos ritmos del mundo.</p>
+        </div>
+        <p class="music-intro">La música también forma parte de esta biblioteca. Aquí se reúnen las listas de reproducción de Bebé Escritora, organizadas por temas y lenguas. Al elegir una, se abrirá en Suno para escucharla.</p>
+
+        <div class="music-groups">
+          <article class="music-group">
+            <h3>Recetas saludables para bebés</h3>
+            <p>Canciones de Bebé Escritora en diferentes idiomas.</p>
+            <div class="music-links">
+              <a class="music-link" href="https://suno.com/playlist/bb1193c5-68ca-43b5-ac78-73553236bd6e" target="_blank" rel="noopener noreferrer">🇪🇸 Español</a>
+              <a class="music-link" href="https://suno.com/playlist/3848d413-0a70-4b70-8036-3fe503ad4d32" target="_blank" rel="noopener noreferrer">🇮🇹 Italiano</a>
+              <a class="music-link" href="https://suno.com/playlist/d9d495e8-c839-4b97-84f7-3f3422712d25" target="_blank" rel="noopener noreferrer">🇯🇵 Japonés</a>
+              <a class="music-link" href="https://suno.com/playlist/ffcab402-baad-491f-96f7-be08e3b5f3dd" target="_blank" rel="noopener noreferrer">🇨🇳 Chino</a>
+              <a class="music-link" href="https://suno.com/playlist/333d7995-f4d6-4523-b4fd-081b769d79cc" target="_blank" rel="noopener noreferrer">🇬🇧 Inglés</a>
+              <a class="music-link" href="https://suno.com/playlist/2ed343b7-e0b0-4e89-ac83-91c89ba0d7e2" target="_blank" rel="noopener noreferrer">🇰🇷 Coreano</a>
+              <a class="music-link" href="https://suno.com/playlist/263805c5-c68d-4b91-80b8-5a064f8e6a63" target="_blank" rel="noopener noreferrer">🇫🇷 Francés</a>
+              <a class="music-link" href="https://suno.com/playlist/497b157e-7d66-4c99-8a99-4a02f8544feb" target="_blank" rel="noopener noreferrer">ár. Árabe</a>
+              <a class="music-link" href="https://suno.com/playlist/3a87c0c7-2252-4075-8c95-8560c98fdaa0" target="_blank" rel="noopener noreferrer">🇹🇷 Turco</a>
+              <a class="music-link" href="https://suno.com/playlist/cb884497-707f-45bf-bb1a-830cb4536dec" target="_blank" rel="noopener noreferrer">🇯🇵 + de Japón</a>
+             </div>
+          </article>
+
+          <article class="music-group">
+            <h3>Otras canciones del mundo</h3>
+            <p>Una colección que amplía el viaje musical hacia otras latitudes.</p>
+            <div class="music-links">
+              <a class="music-link" href="https://suno.com/playlist/f9fe9e4d-16b2-4bc4-901d-829b98c7dead" target="_blank" rel="noopener noreferrer">🌍 Bebé Escritora desde otras latitudes</a>
+            </div>
+          </article>
+
+          <article class="music-group">
+            <h3>Una canción, varios ritmos</h3>
+            <p>La misma inspiración musical explorada a través de diferentes ritmos y continuaciones.</p>
+            <div class="music-links">
+              <a class="music-link" href="https://suno.com/playlist/58e0936b-deb6-4e62-ae3f-bbb0fcf2a4a9" target="_blank" rel="noopener noreferrer">🎶 Primera colección</a>
+              <a class="music-link" href="https://suno.com/playlist/f12ba4cc-84a2-48de-a9aa-1d21b7632d0d" target="_blank" rel="noopener noreferrer">🎵 Continuación 1</a>
+              <a class="music-link" href="https://suno.com/playlist/03d2ef21-bccd-4f26-943a-2441c069226f" target="_blank" rel="noopener noreferrer">🎼 Continuación 2</a>
+            </div>
+          </article>
+
+          <article class="music-group">
+            <h3>Balbuceos de Canciones multilingües con alma de libro</h3>
+            <p>Un recorrido sonoro por el universo de Bebé Escritora que incluyen piezas dedicadas a las aventuras de Conejo Lector, la pintura universal y las ciencias.</p>
+            <div class="music-links">
+              <a class="music-link" href="https://suno.com/playlist/d4fd0c41-acbe-47bb-bd20-d13bd64366e0" target="_blank" rel="noopener noreferrer">💛 Escuchar colección</a>
+            </div>
+          </article>
+
+          <article class="music-group">
+            <h3>Canciones nacidas del alma</h3>
+            <p>Un espacio para las canciones que nacen de la emoción y la ternura.</p>
+            <div class="music-links">
+              <a class="music-link" href="https://suno.com/playlist/9a66ac94-0904-49f6-b75f-3de02ecc2959" target="_blank" rel="noopener noreferrer">💛 Escuchar colección</a>
+            </div>
+          </article>
+         
+<article class="music-group">
+  <h3>Sección especial de Canciones en esperanto</h3>
+
+  <p>
+    Hoy mi corazón está muy contento porque abre una ventanita musical hacia un idioma que despierta mi admiración: el esperanto.
+  </p>
+
+  <p>
+    Un idioma nacido del sueño de acercar a las personas, de tender puentes entre culturas y de recordarnos que, aunque hablemos distintas lenguas, todos podemos encontrarnos en la música, la amistad y el cariño.
+  </p>
+
+  <p>
+    En esta sección especial, Bebé Escritora les invita a descubrir canciones en esperanto, melodías que viajan sin fronteras y llevan consigo pequeñas dosis de alegría, ternura e ilusión.
+  </p>
+
+  <p>
+    ¡Qué hermoso es imaginar que una canción puede cruzar países, abrazar corazones y convertirse en un lenguaje compartido!
+  </p>
+
+  <p>
+    Escuchemos, cantemos y soñemos juntos. Porque cada idioma tiene su encanto y el esperanto nos regala una manera muy especial de decir: ¡el mundo puede estar más unido!
+  </p>
+
+  <div class="music-links">
+    <a class="music-link"
+       href="https://suno.com/playlist/a85724c4-0d07-4b20-87ec-572f169f5590"
+       target="_blank"
+       rel="noopener noreferrer">
+      💛 Escuchar colección
+    </a>
+  </div>
+</article>
+ 
+        </div>
+      </div>
+    </section>
+
+    <section class="section future" id="futuro">
+      <div class="wrap">
+        <span class="future-note">El universo sigue creciendo</span>
+        <h2>Próximamente, nuevos mundos</h2>
+        <p>Las siete estaciones orbitales guardan universos distintos. Poco a poco, nuevas historias, colores y descubrimientos encontrarán su lugar en esta biblioteca.</p>
+        <p class="small">La Estación Naranja Arcoíris traerá tres nuevas colecciones de libritos, Sorpresas y Juegos Infantiles.</p>
+     
+ <div class="future-gallery">
+  <img src="assets/cA1.png"
+       alt="Adelanto del próximo mundo de Bebé Escritora"
+       loading="lazy">
+
+  <img src="assets/cA2.png"
+       alt="Adelanto de una nueva historia de Bebé Escritora"
+       loading="lazy">
+
+  <img src="assets/cA3.png"
+       alt="Adelanto de una nueva estación orbital"
+       loading="lazy">
+</div>
+
+
+      </div>
+    </section>
+
+    <section class="section about">
+      <div class="wrap about-box">
+        <h2>Bebé Escritora</h2>
+        <p>Un proyecto familiar de creación literaria, educativa y cultural que comparte sus obras con vocación multilingüe y espíritu de acceso abierto.</p>
+        <p>Para consultas y correspondencia: <a href="mailto:bebeescritora@proton.me">bebeescritora@proton.me</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Bebé Escritora · Universo Creativo</p>
+    <p><a href="URL_DEL_PORTAL_GENERAL">Explorar los caminos y conexiones del universo</a></p>
+    <p class="small">Las obras se ofrecen mediante enlaces a archivos alojados externamente.</p>
+  </footer>
+</body>
+</html>
